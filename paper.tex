@@ -1,0 +1,368 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,fontspec,unicode-math,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=6500 \clubpenalty=6500 \raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\proj}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\Rec}{\mathrm{Rec}}
+\newcommand{\Cantor}{2^{\Nat}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\Nw}{\mathcal N}
+\newcommand{\Ba}{\mathcal B}
+\newcommand{\papertitle}[1]{\begin{center}
+{\fontsize{20bp}{24bp}\selectfont\bfseries #1\par}
+\vspace{5pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}
+\par{\small 5 December 2026}\end{center}}
+\hypersetup{pdftitle={The exact Rényi-order window for phase-invariant light},pdfauthor={Zirun Nie},pdfkeywords={Renyi orders, Gagatsos conjecture, Wigner negativity, Husimi entropy, phase-invariant states, photon number},bookmarksnumbered=true}
+\begin{document}
+\fontsize{12bp}{19bp}\selectfont
+\papertitle{The exact Rényi-order window for phase-invariant light}
+\noindent\textbf{Abstract.}
+For a single optical mode invariant under phase rotations, we determine every Rényi order at which the excess heterodyne entropy bounds logarithmic Wigner negativity. The order set is the closed interval $[a_*,1/2]$, with $a_*=0.288703\ldots$ fixed by one photon. A weighted moment argument controls the infinite Laguerre tail beyond the range of earlier finite certificates. At the upper endpoint the obstruction is a sequence of diagonal states converging in trace norm to vacuum while their absolute Wigner mass diverges. We classify all equality cases with finite comparator. This resolves the order question within the phase-invariant class of Gagatsos's conjecture. The classification concerns diagonal states, including distributions of unbounded photon number.
+
+\smallskip\noindent\textit{Keywords.} Wigner negativity, Husimi distribution, Rényi entropy, phase-invariant bosonic state, Laguerre polynomial.
+
+\section{The question and the order window}
+
+A phase-randomized source is described by a probability distribution
+$(p_n)_{n\ge0}$ over photon numbers. Its density operator is
+$\rho=\sum_{n\ge0}p_n\proj{n}$. This describes every phase-invariant state
+of one mode, since phase rotation acts on $\ket{n}$ by $e^{-in\theta}$.
+The photon number of such a source can have unbounded support.
+
+Use the complex coherent amplitude $z$ as phase-space coordinate and
+Lebesgue area $\mathrm d^2z$. For the number state $\ket n$ the normalized
+Wigner function $W_n$ and the heterodyne density $q_n$ are
+\[
+ W_n(z)=\frac{2}{\pi}(-1)^n e^{-2|z|^2}L_n(4|z|^2),\qquad
+ q_n(z)=\frac{e^{-|z|^2}|z|^{2n}}{\pi n!},
+\]
+where $L_n$ is the ordinary Laguerre polynomial with $L_n(0)=1$.
+Both functions depend linearly on the state. Put
+$\Nw(\rho)=\int|W_\rho|\dd^2z$. For $0<a<\infty$, $a\ne1$, put
+\[
+ h_a(q)=\frac{\log\int q^a\dd^2z}{1-a},
+ \qquad \Ba_a(q)=\exp\!\left(h_a(q)-h_a(q_0)\right).
+\]
+At $a=1$ use $h_1(q)=-\int q\log q$, and at $a=\infty$ use
+$h_\infty(q)=-\log\|q\|_\infty$. All logarithms are natural.
+Gagatsos proposed $\Nw(\rho)\le\Ba_{1/2}(q_\rho)$ for an arbitrary
+single-mode state and asked about other orders \cite{gagatsos}. We determine
+the entire order set when the source is phase invariant.
+
+\begin{theorem}\label{thm}
+For $0<a\le\infty$, the inequality
+$\Nw(\rho)\le\Ba_a(q_\rho)$ holds for every phase-invariant state if and
+only if $a_*\le a\le 1/2$. Here $a_*$ is the unique root in $(0,1/2)$ of
+\[
+ \log\Gamma(1+a)-a\log a=(1-a)\log(4e^{-1/2}-1).
+\]
+For every $a>1/2$ there are finite-support diagonal states with
+$\Nw(\rho)\longrightarrow\infty$ and $\Ba_a(q_\rho)\longrightarrow1$.
+\end{theorem}
+
+Senge determined the one-photon threshold and tested number states numerically
+up to $n=3200$ \cite[Sec.~10.18.7]{senge}. A separate proof certified
+diagonal mixtures supported through $144$ photons \cite{orders}.
+The sharp order-$1/2$ estimate for all diagonal
+states had already been established \cite{phase,wang}. We use high moments to
+cover all photon numbers throughout the interval, and diagonal states to
+prove the necessity of its upper endpoint. The pure states with a distant
+coherent component in \cite{gagatsos,senge,orders} give counterexamples outside
+the class considered here.
+
+
+The two ends of the interval are set by very different sources of light. To see the first one it suffices to prepare a single photon and vary the entropy order. To see the second one we shall need an ensemble that is almost always the vacuum. Its rare bright pulses carry enough Wigner oscillation to defeat every order above one half. This second failure takes place even for distributions supported on just two photon numbers. No uniform cutoff on those two numbers is available.
+
+The symmetry assumption can be checked without any phase-space integral. In the photon basis rotation sends $\rho_{nm}$ to $e^{-i(n-m)\theta}\rho_{nm}$. Invariance for every $\theta$ therefore forces every off-diagonal element to vanish. Conversely every diagonal mixture is invariant. Thus an argument controlling all mixtures controls the whole symmetry class, including sources with arbitrary tails. It still matters that the Wigner function can change sign under this mixing, whereas the heterodyne density is positive.
+
+\section{Number states and the lower endpoint}
+
+Write $N_n=\Nw(\proj n)$ and $B_a(n)=\Ba_a(q_n)$. Radial integration gives
+\begin{equation}\label{number}
+ N_n=\frac12\int_0^\infty e^{-u/2}|L_n(u)|\dd u,\qquad
+ B_a(n)=\left(\frac{\Gamma(1+an)}
+                    {a^{an}\Gamma(n+1)^a}\right)^{1/(1-a)}.
+\end{equation}
+Indeed, $u=4|z|^2$ gives the first identity. In the second identity set
+$r=|z|^2$, so that the angular integral contributes $\pi\dd r$ and
+$\int_0^\infty e^{-ar}r^{an}\dd r=\Gamma(1+an)/a^{1+an}$.
+
+For $n\ge1$ define $g(a)=\log\Gamma(1+an)-an\log a-a\log\Gamma(n+1)$.
+Its second derivative is strictly negative because
+\[
+ \frac{g''(a)}{n^2}=\sum_{j=1}^\infty(an+j)^{-2}-(an)^{-1}<0.
+\]
+The integral of $(an+t)^{-2}$ from zero to infinity bounds the sum
+strictly from above. Since $g(1)=0$, the tangent-line inequality yields
+$g(a)+(1-a)g'(a)>0$ for $0<a<1$. Thus $\log B_a(n)=g(a)/(1-a)$
+is strictly increasing there.
+
+As $L_1(u)=1-u$, splitting the integral at $u=1$ gives
+$N_1=4e^{-1/2}-1$. We have $B_{0+}(1)=1$ and $B_{1/2}(1)=\pi/2$
+by \eqref{number}. This proves the one-photon threshold and the failure
+below it. The certified bracket $0.28870<a_*<0.28871$ from \cite{orders}
+implies $a_*>2/7$. It will be convenient to work at this smaller rational
+order for every $n\ge2$.
+
+\section{One estimate for the infinite tail}
+
+Set $f_n(u)=e^{-u/2}L_n(u)$ for $u\ge0$, and
+$M_j(n)=\int_0^\infty u^j f_n(u)^2\dd u$. The normalization is $M_0=1$
+by Laguerre orthogonality.
+
+\begin{lemma}\label{moments}
+For $j\ge1$ the moments obey
+\[
+ M_1=2n+1,\qquad
+ (j+1)M_{j+1}=(2j+1)(2n+1)M_j+j^3M_{j-1}.
+\]
+For $n>0$ the ratio $M_j(n)/n^j$ is nonincreasing in $n$.
+\end{lemma}
+\begin{proof}
+The first moment follows by multiplying the Laguerre three-term recurrence
+for $uL_n$ by $L_n$ and integrating against $e^{-u}$. Its diagonal
+coefficient is $2n+1$. The differential equation for $f_n$ is
+$u f_n''+f_n'+(n+\frac12-u/4)f_n=0$. Substitution of
+$h=f_n^2$ and differentiation give
+\[
+ u^2h'''+3u h''+\bigl(1+(4n+2)u-u^2\bigr)h'
+ +(2n+1-u)h=0.
+\]
+Multiply by $u^j$ and integrate by parts. The first three derivative
+terms $u^2h''',3u h'',h'$ contribute
+$[-j(j+1)(j+2)+3j(j+1)-j]M_{j-1}=-j^3M_{j-1}$.
+The terms of degree $j$ contribute $-(2j+1)(2n+1)M_j$, and the
+remaining terms contribute $(j+1)M_{j+1}$. Boundary terms vanish for
+$j\ge1$. The recurrence expresses $M_j(n)$ as a polynomial of degree $j$
+in $n$ with nonnegative coefficients. Dividing each monomial by $n^j$
+proves the last assertion.
+\end{proof}
+
+\begin{lemma}\label{tail}
+For $n\ge64$, one has $N_n<\tfrac{26}{25}\sqrt n<B_{2/7}(n)$.
+\end{lemma}
+\begin{proof}
+For $A>0$ and integer $k>1$, weighted Cauchy--Schwarz gives
+\begin{equation}\label{cs}
+ 4N_n^2\le
+ \frac{A\pi}{k\sin(\pi/k)}
+ \left(1+\frac{M_k(n)}{A^k}\right).
+\end{equation}
+The first factor is the integral of $(1+(u/A)^k)^{-1}$. The second
+factor is the integral of $(1+(u/A)^k)f_n(u)^2$.
+Choose $k=48$ and $A=21n/5$. At $n=64$ the integer recurrence in
+Lemma~\ref{moments} yields
+\[
+             50\cdot 5^{48}M_{48}(64)<1344^{48}.
+\]
+This single integer comparison is reproduced by the accompanying checker.
+Monotonicity gives $M_{48}(n)/A^{48}<1/50$ for all $n\ge64$.
+Also $\pi/(48\sin(\pi/48))<1001/1000$, using
+$\sin t\ge t-t^3/6$ and $\pi<22/7$. Equation~\eqref{cs} now gives
+\[
+ \frac{N_n^2}{n}
+ <\frac{21}{20}\frac{1001}{1000}\frac{51}{50}
+ <\left(\frac{26}{25}\right)^2.
+\]
+
+For $0<a<1$, Binet's remainder in Stirling's formula for
+$\log\Gamma(1+x)$ is
+\[
+ R(x)=2\int_0^\infty\frac{\arctan(t/x)}{e^{2\pi t}-1}\dd t .
+\]
+It is positive and decreases with $x$,
+so $R(an)-aR(n)>0$. Substitution into \eqref{number} yields
+\[
+ B_a(n)>\sqrt{2\pi n}\,a^{1/(2(1-a))}.
+\]
+At $a=2/7$ the coefficient exceeds $26/25$, as can also be checked
+by raising its square to the fifth power and using $\pi>157/50$.
+\end{proof}
+
+For $2\le n\le63$ the finite certificate described in the appendix proves
+$N_n<B_{2/7}(n)$ independently of the earlier certificate. Together with
+monotonicity and $a_*>2/7$, this proves that all number states satisfy
+the inequality throughout $[a_*,1/2]$.
+
+\section{Mixing and the upper endpoint}
+
+For $0<a\le1/2$, reverse Minkowski for nonnegative functions says that
+$f\mapsto(\int f^a)^{1/a}$ is concave and homogeneous of degree one.
+To see the superadditivity, normalize two functions to have unit
+$a$-quasinorm, apply the concavity of $t^a$ to their convex combination,
+and integrate. Raising this functional to the power $a/(1-a)\le1$
+preserves concavity, so $f\mapsto\Ba_a(f)$ is concave. Consequently,
+\[
+ \Nw(\rho)\le\sum_n p_n N_n
+ \le\sum_n p_n B_a(n)\le\Ba_a(q_\rho).
+\]
+For a countable mixture, $q_\rho$ dominates each finite partial mixture
+and $\Ba_a$ is monotone on nonnegative functions in this range.
+Apply concavity with the missing mass assigned to zero and then pass to
+the limit. The triangle inequality for $W_\rho$ follows by Tonelli, using
+the uniform pointwise bound on the number-state Wigner functions.
+This reasoning also covers infinite entropy on the right.
+
+\subsection{A rare bright pulse}
+We next construct the counterexamples. We include an argument giving the
+only large-$n$ lower bound the construction needs. The more precise
+Laguerre norm asymptotics are classical \cite{laguerre}.
+
+\begin{lemma}\label{bulk}
+There is a constant $c>0$ with $N_n\ge c\sqrt n$ for $n\ge1$.
+\end{lemma}
+\begin{proof}
+Extend $f_n$ by zero to the negative half-line. Using
+$\int_0^\infty e^{-su}L_n(u)\dd u=(s-1)^n/s^{n+1}$, obtained by
+integrating its finite polynomial expansion, its Fourier transform is
+\[
+ \widehat f_n(t)=(1/2+it)^{-1}
+             \left(\frac{it-1/2}{it+1/2}\right)^n .
+\]
+Fix a nonzero smooth cutoff $m$ compactly supported in $(1,2)$ and put
+$v_n=\mathcal F^{-1}(m\widehat f_n)$. Plancherel gives
+$\|v_n\|_2^2=(2\pi)^{-1}\int |m(t)|^2/(1/4+t^2)\dd t>0$,
+independently of $n$. Write the quotient in parentheses as $e^{i\phi(t)}$.
+Here $\phi'(t)=-1/(t^2+1/4)$ and
+$\phi''(t)=2t/(t^2+1/4)^2$ is bounded away from zero on $[1,2]$.
+The second derivative estimate of van der Corput, applied to
+$n\phi(t)+ut$ with fixed smooth amplitude $m(t)/(1/2+it)$, gives
+$\|v_n\|_\infty\le Cn^{-1/2}$ uniformly in $u$.
+Indeed the interval where the absolute first derivative is at most
+$\sqrt n$ has length $O(n^{-1/2})$; on each of the at most two remaining
+intervals, one integration by parts and monotonicity give the same bound.
+It follows that $\|v_n\|_1\ge\|v_n\|_2^2/\|v_n\|_\infty\ge c'\sqrt n$.
+Young's convolution inequality bounds this norm by
+$\|\mathcal F^{-1}m\|_1\|f_n\|_1$, proving the claim.
+\end{proof}
+
+For $1/2<a<1$, fix $(1-a)/(2a)<\gamma<1/2$. Take $t_n=n^{-\gamma}$
+and $\rho_n=(1-t_n)\proj0+t_n\proj n$ for $n\ge2$.
+The reverse triangle inequality gives
+$\Nw(\rho_n)\ge t_n N_n-(1-t_n)\to\infty$. From \eqref{number}
+and Stirling's formula, $B_a(n)=O_a(\sqrt n)$. Subadditivity of $x^a$
+and the pointwise lower bound $q_{\rho_n}\ge(1-t_n)q_0$ give
+\[
+ (1-t_n)^a\le \frac{\int q_{\rho_n}^{\,a}}{\int q_0^a}
+       \le (1-t_n)^a+t_n^a\,O_a(n^{(1-a)/2})\longrightarrow1.
+\]
+This proves the claimed entropy limit.
+
+For $a=1$ take, for example, $\gamma=1/4$. The mixing entropy bound
+gives
+$h_1(q_{\rho_n})\le(1-t_n)h_1(q_0)+t_n h_1(q_n)+H_2(t_n)$,
+where $H_2$ is binary Shannon entropy. Concavity gives the same lower
+bound with $H_2$ omitted. Since $\mathbb E_{q_n}|z|^2=n+1$,
+Gaussian maximality gives $h_1(q_n)\le\log(\pi e(n+1))$, and
+$q_n\le1/\pi$ gives $h_1(q_n)\ge\log\pi$. Both bounds give the same
+limit $h_1(q_0)$ for the mixture. For $1<a<\infty$, all $q_n\le1/\pi$
+and $\|q_{\rho_n}-q_0\|_1\le2t_n$, so integration of the Lipschitz
+function $s^a$ on $[0,1/\pi]$ gives $\int q_{\rho_n}^a\to\int q_0^a$.
+For $a=\infty$, use $q_{\rho_n}(0)=(1-t_n)/\pi$ together with the
+same upper bound. Lemma~\ref{bulk} applies in each case. This completes
+Theorem~\ref{thm}. \hfill$\square$
+
+
+\section{Equality and the topology of the obstruction}
+
+\begin{theorem}\label{equality}
+Suppose the right side $\Ba_a(q_\rho)$ is finite and $a_*\le a\le1/2$. For $a_*<a\le1/2$ the vacuum is the unique phase-invariant state attaining equality. At $a=a_*$ the equality cases are the vacuum and the one-photon state.
+\end{theorem}
+\begin{proof}
+The strict inequalities for $n\ge2$ hold even at the smaller order $2/7$. If $\rho$ assigns a positive weight $p_j$ to one such level, the middle step of
+\[
+ \Nw(\rho)\ \le\ \sum_{n\ge0}p_nN_n
+       \ \le\ \sum_{n\ge0}p_nB_a(n)
+       \ \le\ \Ba_a(q_\rho)
+\]
+saves at least $p_j(B_a(j)-N_j)>0$. Finiteness makes the subtraction legitimate. The one-photon bound is also strict for $a>a_*$ by strict monotonicity of $B_a(1)$. The vacuum has both quantities equal to one throughout.
+
+It remains to check mixtures of the two candidate extremizers at $a_*$. Write $\rho=(1-p)\proj0+p\proj1$ with $0<p<1$. Since $L_1(u)=1-u$, the Wigner functions of vacuum and one photon have opposite signs on $|z|<1/2$. The ordinary triangle inequality is strict on that disc, of positive area. Integration then gives
+$\Nw(\rho)<(1-p)N_0+pN_1\le\Ba_{a_*}(q_\rho)$. Each pure endpoint gives equality by construction.
+\end{proof}
+
+For the counterexamples in Theorem~\ref{thm} one can measure exactly how close the state is to vacuum. The difference of the two diagonal density matrices has only two nonzero eigenvalues, $t_n$ and $-t_n$. Thus
+\[
+  \|\rho_n-\proj0\|_1=2t_n\longrightarrow0,\qquad
+  \operatorname{Tr}(\rho_n\,a^\dagger a)=nt_n\longrightarrow\infty,
+\]
+where $a^\dagger a$ here denotes the number operator. Trace-norm convergence alone allows an arbitrarily large absolute Wigner mass. The divergent mean makes explicit the role of the unbounded photon number in this example; a uniform energy restriction would ask a different question.
+
+\section*{Contributions}
+I framed the contribution as a complete classification within one natural symmetry class. In discussing the statements, I distinguished what the order interval settles for diagonal inputs from what remains to be proved for arbitrary states. I requested the comparison with earlier finite-cutoff results and set the requirements for the exposition and layout. Astra (OpenAI) developed the Laguerre estimates, the counterexamples and the finite certificate, and helped write and typeset the paper.
+
+\appendix
+\section{Reproducing the finite inequalities}
+
+The accompanying file \texttt{verify\_orders.py} needs Python and NumPy.
+It checks all 62 comparisons from $n=2$ to $63$ at $a=2/7$ and the
+integer and rational comparisons in Lemma~\ref{tail}. Its smallest
+certified lower bound for $\log B_{2/7}(n)-\log N_n$ exceeds $0.01523842$
+and occurs at $n=2$. No decision uses a floating-point root or integral.
+
+Here is the finite test. The eigenvalues of the symmetric tridiagonal
+Laguerre Jacobi matrix suggest root locations. Around each suggestion the
+program verifies opposite signs at rational endpoints by exact polynomial
+evaluation. It checks that all $n$ intervals lie in $(0,\infty)$ and are
+pairwise disjoint. The degree then certifies completeness. Define
+\[
+ T_n(u)=e^{-u/2}\sum_{j=0}^{n}2^j L_n^{(j)}(u).
+\]
+Differentiation gives $T_n'=-e^{-u/2}L_n(u)/2$ and
+$T_n(\infty)=0$, $T_n(0)=(-1)^n$. The integral $N_n$ is its total
+variation, obtained by adding the changes between its consecutive
+extrema. The displaced-parity formula $W_n=(2/\pi)\langle\Pi_z\rangle_n$
+implies $|T'_n|\le1/2$, so the rational root intervals give rigorous
+enclosures at the extrema. For $B_{2/7}(n)$, shift the gamma argument
+by 32 and apply Stirling's bounds
+$1/(12x)-1/(360x^3)<R(x)<1/(12x)$.
+Exponential and logarithm calls use outward enclosures around correctly
+rounded decimal values. The independent published computation through
+$n=144$ is archived with \cite{orders}.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{3bp}
+\bibitem{gagatsos} C. N. Gagatsos,
+\emph{Wigner negativity costs phase-space area: A conjectured refinement
+of the Lieb--Solovej inequality at Rényi order one half}, 2026,
+Conjecture 1 and final question (iv).
+\href{https://arxiv.org/abs/2611.30969}{arXiv:2611.30969}.
+\bibitem{senge} S. Senge, \emph{LAIF: Autoresearch for the Rest of Us},
+Sec.~10.18.7, 2026. \href{https://arxiv.org/abs/2612.01141}{arXiv:2612.01141}.
+The \href{https://github.com/ssenge/LAIF/tree/main/laif/phase-space-negativity-order-window}{order-window research note} is dated 25 November 2026.
+\bibitem{orders} oo research, project directed by A. Singh,
+\emph{Which Husimi entropy orders can bound Wigner negativity?},
+26 November 2026.
+\href{https://research.shunyaekam.com/papers/renyi-obstructions/}{Article}
+and \href{https://github.com/shunyaekam/oo-research/tree/f043c097d8de06399ba3b95c753af113e436df9a}{archived computation}.
+\bibitem{phase} oo research,
+\emph{A sharp Wigner--Husimi bound for phase-invariant light}, 2026.
+\href{https://research.shunyaekam.com/papers/phase-invariant-wigner/}{Article}.
+\bibitem{wang} X. Wang,
+\emph{A sharp Wigner--Husimi inequality for phase-invariant bosonic states},
+2026. \href{https://github.com/vexpaer/justsomepaper/blob/0ba5e43c6aeda41ce8c7d10485e43a462e12779e/papers/f19/paper/manuscript.pdf}{Archived manuscript}.
+\bibitem{laguerre} A. I. Aptekarev, D. N. Tulyakov, I. V. Toranzo and
+J. S. Dehesa, \emph{Rényi entropies of the highly-excited states of
+multidimensional harmonic oscillators by use of strong Laguerre asymptotics},
+2016. \href{https://arxiv.org/abs/1602.05371}{arXiv:1602.05371}.
+\end{thebibliography}
+\end{document}
+
