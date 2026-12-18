@@ -1,13 +1,10 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,fontspec,unicode-math,microtype,booktabs}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.25em}
 \setlength{\emergencystretch}{2em}
-\widowpenalty=6500 \clubpenalty=6500 \raggedbottom
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -27,14 +24,20 @@
 \newcommand{\pair}[2]{\langle #1,#2\rangle}
 \newcommand{\Nw}{\mathcal N}
 \newcommand{\Ba}{\mathcal B}
-\newcommand{\papertitle}[1]{\begin{center}
-{\fontsize{20bp}{24bp}\selectfont\bfseries #1\par}
-\vspace{5pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}
-\par{\small 5 December 2026}\end{center}}
 \hypersetup{pdftitle={The exact Rényi-order window for phase-invariant light},pdfauthor={Zirun Nie},pdfkeywords={Renyi orders, Gagatsos conjecture, Wigner negativity, Husimi entropy, phase-invariant states, photon number},bookmarksnumbered=true}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
-\fontsize{12bp}{19bp}\selectfont
-\papertitle{The exact Rényi-order window for phase-invariant light}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The exact Rényi-order window\\ for phase-invariant light\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 5 December 2026
+\end{center}
 \noindent\textbf{Abstract.}
 For a single optical mode invariant under phase rotations, we determine every Rényi order at which the excess heterodyne entropy bounds logarithmic Wigner negativity. The order set is the closed interval $[a_*,1/2]$, with $a_*=0.288703\ldots$ fixed by one photon. A weighted moment argument controls the infinite Laguerre tail beyond the range of earlier finite certificates. At the upper endpoint the obstruction is a sequence of diagonal states converging in trace norm to vacuum while their absolute Wigner mass diverges. We classify all equality cases with finite comparator. This resolves the order question within the phase-invariant class of Gagatsos's conjecture. The classification concerns diagonal states, including distributions of unbounded photon number.
 
@@ -307,9 +310,6 @@ For the counterexamples in Theorem~\ref{thm} one can measure exactly how close t
 \]
 where $a^\dagger a$ here denotes the number operator. Trace-norm convergence alone allows an arbitrarily large absolute Wigner mass. The divergent mean makes explicit the role of the unbounded photon number in this example; a uniform energy restriction would ask a different question.
 
-\section*{Contributions}
-I framed the contribution as a complete classification within one natural symmetry class. In discussing the statements, I distinguished what the order interval settles for diagonal inputs from what remains to be proved for arbitrary states. I requested the comparison with earlier finite-cutoff results and set the requirements for the exposition and layout. Astra (OpenAI) developed the Laguerre estimates, the counterexamples and the finite certificate, and helped write and typeset the paper.
-
 \appendix
 \section{Reproducing the finite inequalities}
 
@@ -339,6 +339,9 @@ Exponential and logarithm calls use outward enclosures around correctly
 rounded decimal values. The independent published computation through
 $n=144$ is archived with \cite{orders}.
 
+\section*{Acknowledgment}
+I framed the contribution as a complete classification within one natural symmetry class. In discussing the statements, I distinguished what the order interval settles for diagonal inputs from what remains to be proved for arbitrary states. I requested the comparison with earlier finite-cutoff results and set the requirements for the exposition and layout. Astra (OpenAI) developed the Laguerre estimates, the counterexamples and the finite certificate, and helped write and typeset the paper.
+
 \begin{thebibliography}{9}\setlength{\itemsep}{3bp}
 \bibitem{gagatsos} C. N. Gagatsos,
 \emph{Wigner negativity costs phase-space area: A conjectured refinement
@@ -365,4 +368,3 @@ multidimensional harmonic oscillators by use of strong Laguerre asymptotics},
 2016. \href{https://arxiv.org/abs/1602.05371}{arXiv:1602.05371}.
 \end{thebibliography}
 \end{document}
-
