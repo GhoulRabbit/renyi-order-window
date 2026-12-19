@@ -36,12 +36,23 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries The exact Rényi-order window\\ for phase-invariant light\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 5 December 2026
+\vspace{3pt}Version 2.0, 19 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-For a single optical mode invariant under phase rotations, we determine every Rényi order at which the excess heterodyne entropy bounds logarithmic Wigner negativity. The order set is the closed interval $[a_*,1/2]$, with $a_*=0.288703\ldots$ fixed by one photon. A weighted moment argument controls the infinite Laguerre tail beyond the range of earlier finite certificates. At the upper endpoint the obstruction is a sequence of diagonal states converging in trace norm to vacuum while their absolute Wigner mass diverges. We classify all equality cases with finite comparator. This resolves the order question within the phase-invariant class of Gagatsos's conjecture. The classification concerns diagonal states, including distributions of unbounded photon number.
+For one phase-invariant optical mode the Wigner $L^1$ norm is bounded
+by the exponential of the excess Husimi entropy precisely at Rényi
+orders in $[a_*,1/2]$, where $a_*=0.288703\ldots$ is fixed by a single photon. With small mean photon
+number, the exact interval becomes $(0,2/3]$. We determine the cost of
+this gain in $d$ modes. For $1/2<a<1$, a uniform local bound at order
+$a$ requires a photon-number weight growing at least as fast as
+$n^{ad/(2(1-a))}$ under common phase rotations. If only the vacuum
+is decoupled, the exponent doubles. At both endpoints a weak tail
+bound suffices. Below either threshold even a strong moment bound
+fails on rank-two states. The two exponents distinguish oscillation
+within a photon shell from interference between distant shells.
 
-\smallskip\noindent\textit{Keywords.} Wigner negativity, Husimi distribution, Rényi entropy, phase-invariant bosonic state, Laguerre polynomial.
+\smallskip\noindent\textit{Keywords.} Wigner negativity, Husimi distribution,
+Rényi entropy, photon number, coherent states, Laguerre polynomials.
 
 \section{The question and the order window}
 
@@ -93,9 +104,48 @@ coherent component in \cite{gagatsos,senge,orders} give counterexamples outside
 the class considered here.
 
 
-The two ends of the interval are set by very different sources of light. To see the first one it suffices to prepare a single photon and vary the entropy order. To see the second one we shall need an ensemble that is almost always the vacuum. Its rare bright pulses carry enough Wigner oscillation to defeat every order above one half. This second failure takes place even for distributions supported on just two photon numbers. No uniform cutoff on those two numbers is available.
+One photon sets the lower endpoint. The upper endpoint is determined by sources that approach the vacuum in trace norm. A rare bright pulse supplies enough oscillation to defeat every order above one half.
 
-The symmetry assumption can be checked without any phase-space integral. In the photon basis rotation sends $\rho_{nm}$ to $e^{-i(n-m)\theta}\rho_{nm}$. Invariance for every $\theta$ therefore forces every off-diagonal element to vanish. Conversely every diagonal mixture is invariant. Thus an argument controlling all mixtures controls the whole symmetry class, including sources with arbitrary tails. It still matters that the Wigner function can change sign under this mixing, whereas the heterodyne density is positive.
+
+These pulses have a diverging mean energy. What if the \emph{mean} photon
+number is also small? This distinguishes two ways of approaching the
+vacuum. Write $L$ for the total photon-number operator, $P_0$ for the
+vacuum projection and $\langle L\rangle_\rho=\Tr(\rho L)$.
+
+\begin{theorem}[Small mean in one mode]\label{smallmean}
+Fix an order $0<a\le\infty$. There exists $\epsilon_a>0$ for which
+\[
+   \Nw(\rho)\le\Ba_a(q_\rho)
+   \qquad\text{whenever }\quad \langle L\rangle_\rho\le\epsilon_a
+\]
+for all one-mode phase-invariant states if and only if $0<a\le 2/3$.
+In this interval the inequality is strict off the vacuum, after
+decreasing $\epsilon_a$ if necessary.
+\end{theorem}
+
+The difference between $1/2$ and $2/3$ can already be seen in a
+two-point distribution. Put mass $h$ at level $n$ and the rest at
+zero. The oscillation available at the high level is of order
+$h\sqrt n$. The corresponding addition to the integral of the $a$th
+power of the Husimi density is at most of order
+$h^a n^{(1-a)/2}$. Their quotient is
+\[
+             (hn)^{1-a} n^{3a/2-1}.
+\]
+At $a=2/3$ the dependence on $n$ disappears if we fix $hn$.
+Two issues remain. The upper estimate on the entropy is in the
+wrong direction for a positive result, and a general source can
+spread an arbitrarily small budget over infinitely many levels.
+
+We give a sharp criterion for a general photon cost in
+Theorem~\ref{weights}. Even in one mode, allowing coherence between
+a single photon and a large collection of high levels changes the
+answer. The mean then fails at \emph{every} order above $1/2$,
+although the state has no coherence with vacuum. This separates the
+effect from interference with the vacuum in \cite[Theorem~2]{orders}.
+Our separate work \cite{local} treats the order $1/2$ near coherent
+states without a phase restriction. The general one-mode conjecture
+at that order is outside the scope of the present results.
 
 \section{Number states and the lower endpoint}
 
@@ -121,8 +171,8 @@ is strictly increasing there.
 
 As $L_1(u)=1-u$, splitting the integral at $u=1$ gives
 $N_1=4e^{-1/2}-1$. We have $B_{0+}(1)=1$ and $B_{1/2}(1)=\pi/2$
-by \eqref{number}. This proves the one-photon threshold and the failure
-below it. The certified bracket $0.28870<a_*<0.28871$ from \cite{orders}
+by \eqref{number}. This gives the one-photon threshold and the failure
+below it. The bracket $0.28870<a_*<0.28871$ of \cite{orders}, refined in Appendix~A,
 implies $a_*>2/7$. It will be convenient to work at this smaller rational
 order for every $n\ge2$.
 
@@ -187,7 +237,7 @@ $\sin t\ge t-t^3/6$ and $\pi<22/7$. Equation~\eqref{cs} now gives
  <\left(\frac{26}{25}\right)^2.
 \]
 
-For $0<a<1$, Binet's remainder in Stirling's formula for
+For $0<a<1$, Binet's remainder \cite[Secs.~5.9, 5.11]{dlmf} in Stirling's formula for
 $\log\Gamma(1+x)$ is
 \[
  R(x)=2\int_0^\infty\frac{\arctan(t/x)}{e^{2\pi t}-1}\dd t .
@@ -251,7 +301,7 @@ The second derivative estimate of van der Corput, applied to
 $n\phi(t)+ut$ with fixed smooth amplitude $m(t)/(1/2+it)$, gives
 $\|v_n\|_\infty\le Cn^{-1/2}$ uniformly in $u$.
 Indeed the interval where the absolute first derivative is at most
-$\sqrt n$ has length $O(n^{-1/2})$; on each of the at most two remaining
+$\sqrt n$ has length $O(n^{-1/2})$. On each of the at most two remaining
 intervals, one integration by parts and monotonicity give the same bound.
 It follows that $\|v_n\|_1\ge\|v_n\|_2^2/\|v_n\|_\infty\ge c'\sqrt n$.
 Young's convolution inequality bounds this norm by
@@ -308,7 +358,665 @@ For the counterexamples in Theorem~\ref{thm} one can measure exactly how close t
   \|\rho_n-\proj0\|_1=2t_n\longrightarrow0,\qquad
   \operatorname{Tr}(\rho_n\,a^\dagger a)=nt_n\longrightarrow\infty,
 \]
-where $a^\dagger a$ here denotes the number operator. Trace-norm convergence alone allows an arbitrarily large absolute Wigner mass. The divergent mean makes explicit the role of the unbounded photon number in this example; a uniform energy restriction would ask a different question.
+where $a^\dagger a$ here denotes the number operator. Trace-norm convergence alone allows an arbitrarily large absolute Wigner mass. The divergent mean leaves open the effect of an energy constraint.
+
+
+\section{The exact cost of a photon tail}\label{classes}
+
+In Sections 6--11 use the measure
+$\dd\mu(z)=\pi^{-d}\dd^{2d}z$ on $\mathbb C^d$.
+We absorb $\pi^d$ into both densities. This leaves $\Nw$ and
+the entropy difference unchanged. Let
+$r(z)=|z|^2$, $g(z)=e^{-r(z)}$ and
+$W_0(z)=2^d e^{-2r(z)}$. Thus $g$ and $W_0$ are the vacuum densities.
+For $0<a<1$ write
+\[
+ J(\rho)=a^d\int q_\rho^a\dd\mu,\qquad
+ \Ba_a(q_\rho)=J(\rho)^{1/(1-a)}.
+\]
+The number basis is indexed by $k\in\mathbb N_0^d$.
+Put $|k|_1=\sum_j k_j$ and $L\ket k=|k|_1\ket k$.
+We compare the following classes.
+\begin{itemize}
+\item $\mathcal P_\lambda$: $\rho$ commutes with the rotations
+generated by $L_\lambda\ket k=(\lambda\cdot k)\ket k$,
+for a fixed vector $\lambda$ with every $\lambda_j>0$.
+Common phase rotation has $\lambda=(1,\ldots,1)$.
+Coherence within each eigenspace is unrestricted.
+\item $\mathcal V$: $\rho$ commutes with $P_0$.
+Only the matrix elements joining the vacuum to its orthogonal
+complement must vanish.
+\end{itemize}
+Since the zero eigenspace of $L_\lambda$ is one-dimensional,
+$\mathcal P_\lambda\subseteq\mathcal V$. For either class,
+\begin{equation}\label{splitrho}
+ \rho=(1-t)P_0+\sigma,\qquad \sigma\ge0,\quad
+ \sigma P_0=0,\quad \Tr\sigma=t.
+\end{equation}
+
+A photon cost is a finite nondecreasing function $w$ on
+$\mathbb N_0$ with $w(0)=0<w(1)$. Its strong and weak budgets are
+\[
+ M_w(\rho)=\Tr\rho w(L),\qquad
+ E_w(\rho)=\sup_{m\ge1}w(m)\Tr\!\left(\rho\,\mathbf1_{\{L\ge m\}}\right).
+\]
+The supremum is over integers and $E_w\le M_w$. For $w(n)=n^s$,
+$s>0$, use the subscripts $s$. A local bound for a budget means
+that the inequality holds for every state in the given class with
+that budget at most some fixed $\epsilon>0$.
+
+\begin{theorem}[Sharp costs]\label{weights}
+Fix $1/2<a<1$. For either row of the table set $s_c$ equal to
+the indicated exponent.
+\[
+ \begin{array}{lc}
+ \toprule
+ \text{Class} & s_c \\
+ \midrule
+ \mathcal P_\lambda & ad/[2(1-a)]\\
+ \mathcal V & ad/(1-a)\\
+ \bottomrule
+ \end{array}
+\]
+The following three statements are equivalent.
+\begin{enumerate}
+\item A local bound holds for $M_w$.
+\item A local bound holds for $E_w$.
+\item $\displaystyle\liminf_{n\to\infty} w(n)/n^{s_c}>0$.
+\end{enumerate}
+In the positive case, for finite comparator and off the vacuum,
+\begin{equation}\label{relgain}
+  \frac{\Nw(\rho)-1}{\Ba_a(q_\rho)-1}\longrightarrow 0
+  \qquad\text{uniformly as } E_w(\rho)\longrightarrow0.
+\end{equation}
+If condition 3 fails, there are rank-two states of finite number
+support with $M_w\to0$, $\Ba_a\to1$ and the quotient in
+\eqref{relgain} tending to infinity.
+\end{theorem}
+
+In particular a logarithmic saving in the critical cost can destroy
+the bound. A cutoff proof with a logarithmic loss at the endpoint
+would miss even the one-mode small-mean conclusion. The theorem is
+local in the value of the budget. The constants may depend on
+$a,d,\lambda$ and $w$.
+
+We also prove \eqref{relgain} as $t\to0$ for $\mathcal V$ and
+$0<a<1/2$, with no moment condition. At order $1/2$ the proof for
+$\mathcal P_\lambda$ gives \eqref{relgain} under
+$E_{d/2}\to0$. We make no assertion here of necessity for this
+last sufficient condition.
+
+\section{The entropy paid by the excited part}
+
+Put $f=q_\sigma$. The normalized coherent vector has components
+$\langle k|z\rangle=e^{-r(z)/2}z^k/\sqrt{k!}$ in multi-index
+notation. Gaussian integration gives
+$\int\proj z\dd\mu(z)=I$. In particular
+$0\le f(z)=\langle z|\sigma|z\rangle\le t$ and $\int f\dd\mu=t$.
+All subsequent implicit constants are uniform in $\rho$ for small
+$t>0$. We write $X\lesssim Y$ for $X\le CY$ and $X\asymp Y$ when
+both comparisons hold.
+
+For a radial test $\psi\ge0$, angular integration in each coordinate
+removes all off-diagonal terms. Thus
+\begin{equation}\label{gammamix}
+ \int f(z)\psi(r(z))\dd\mu(z)
+ =\sum_{n\ge1}p_n\,\mathbb E\,\psi(G_{n+d}),\qquad
+ p_n=\Tr(\sigma\mathbf1_{\{L=n\}}),
+\end{equation}
+where $G_j$ is a sum of $j$ independent exponential variables of
+mean one. Indeed, given $k$, the squared radii have independent
+gamma laws of shapes $k_i+1$. One may first truncate $\psi$ and
+apply the identity to the bounded positive operator obtained by
+integrating $\psi(r(z))\proj z$, then pass to the limit.
+
+\begin{lemma}[A uniform gap over the vacuum loss]\label{entropy}
+Fix $0<a<1$. Set
+\[
+ h(z)=\frac{f(z)}{(g(z)+f(z))^{1-a}},\qquad
+ S=t+\int h\dd\mu .
+\]
+Then $J-1\asymp S$ and
+$\Ba_a(q_\rho)-1\asymp S+S^{1/(1-a)}$ for small $t>0$.
+\end{lemma}
+\begin{proof}
+Let $x=(1-t)g$ and $y=f$. For $0<t<1/2$,
+\[
+     a h\le (x+y)^a-x^a\le 2^{1-a}h.
+\]
+For the lower estimate use the tangent at $x+y$. For the upper
+one divide by $(x+y)^a$ and use $u^a\ge u$ for
+$u=x/(x+y)\in[0,1]$. The integral must still pay for the missing
+vacuum mass $1-(1-t)^a=at+O_a(t^2)$.
+
+Here the absence of a vacuum component in $\sigma$ matters.
+Since $f\le t$, the increasing test
+$\psi(r)=(e^{-r}+t)^{a-1}$ gives
+\[
+ a^d\int h\dd\mu
+ \ge a^d t\,\mathbb E(e^{-G_{d+1}}+t)^{a-1}.
+\]
+In \eqref{gammamix} every $G_{n+d}$ can be coupled above $G_{d+1}$.
+By monotone convergence the coefficient of $t$ on the right tends
+to $a^d\mathbb E e^{(1-a)G_{d+1}}=1/a>1$.
+Hence the loss absorbs at most a fixed fraction of the lower
+estimate for small $t$. This proves $J-1\asymp S$.
+The remaining comparison follows from
+$(1+x)^b-1\asymp_b x+x^b$ for $x\ge0$, $b>1$.
+The same bounds apply in the extended sense.
+\end{proof}
+
+Split phase space into $A=\{f\le g\}$ and $D=\{f>g\}$. Then
+\begin{equation}\label{hcontrol}
+ \int_D f^a\dd\mu+\int_A f e^{(1-a)r}\dd\mu\lesssim S,\qquad
+ D\subseteq\{r>\log(1/t)\}.
+\end{equation}
+In particular $\|\mathbf1_A\sqrt f\|_p\lesssim\sqrt S$ for
+$1\le p\le2$, by Hölder with the exponential weight.
+
+\begin{lemma}[Radial tails]\label{radial}
+For $s>0$ and $R\ge1$,
+$\int_{1+r\ge R} f\dd\mu\lesssim_{s,d} E_s R^{-s}$.
+\end{lemma}
+\begin{proof}
+For $R$ large compared with $d$, terms with $n\ge R/4$ in
+\eqref{gammamix} have total mass at most $E_s(R/4)^{-s}$.
+Below that cutoff, the exponential moment at $1/2$ bounds
+$\Pr(G_{n+d}\ge R-1)$ by
+$2^{n+d}e^{-(R-1)/2}\lesssim e^{-cR}$ for some $c>0$.
+The total mass $t$ of the excited part is at most $E_s$,
+which also covers the bounded range of $R$.
+\end{proof}
+
+
+\section{Recovering the Wigner function from pairs of amplitudes}
+
+We give the normalization details, since the two endpoint estimates
+below use different norms of the same operator. Let $D(z)$ denote
+the Weyl displacement and $\Pi\ket k=(-1)^{|k|_1}\ket k$ parity.
+The set $D$ in \eqref{hcontrol} will always appear without an argument.
+With $u,v$ denoting coherent amplitudes, write
+\[
+ H_z(u,v)=W_{\ket u\langle v|}(z)
+   =2^d\langle v|D(2z)\Pi|u\rangle,\qquad
+ |H_z(u,v)|=2^d e^{-2|z-(u+v)/2|^2}.
+\]
+Indeed displacement translates a coherent amplitude up to phase and
+$|\langle v|u\rangle|=e^{-|u-v|^2/2}$. In particular
+$\|H_\cdot(u,v)\|_1=1$. For the kernel
+$K(u,v)=\langle u|\sigma|v\rangle$ positivity gives
+\begin{equation}\label{csk}
+ |K(u,v)|\le\sqrt{f(u)f(v)} .
+\end{equation}
+
+Define $TF(z)=\iint F(u,v)H_z(u,v)\dd\mu(u)\dd\mu(v)$ first for
+integrable kernels. We have
+\begin{equation}\label{moyal}
+ \|TF\|_1\le\|F\|_1,\qquad
+ \|TF\|_2\le\|F\|_2,\qquad TK=W_\sigma .
+\end{equation}
+For the second statement the coherent analysis map $U\xi(u)=
+\langle u|\xi\rangle$ is an isometry. If $F$ is a square-integrable
+kernel, $U^* F U$ has Hilbert--Schmidt norm at most $\|F\|_2$.
+Its Wigner symbol is $TF$ by the integral formula on a dense class.
+The Wigner transform preserves the Hilbert--Schmidt norm. To see
+the constants, write $z=(x+ip)/\sqrt2$ and let $b$ be the position
+kernel. The symbol is
+\[
+ \int_{\mathbb R^d}e^{-ip\cdot y}
+ b(x+y/2,x-y/2)\dd y .
+\]
+Fourier Plancherel with $\dd\mu=\dd x\dd p/(2\pi)^d$ and a change
+of variables give the asserted isometry. Finally $K=U\sigma U^*$.
+
+If $W_\rho$ is integrable, its integral is one. For instance, for a
+coherent dyad its integral is $\langle v|u\rangle$ by Fourier
+inversion. For a trace-class operator test the symbol against
+$e^{-\epsilon |z|^2}$. The corresponding operator is diagonal in the
+number basis, with eigenvalue
+\[
+ \left(\frac{2}{2+\epsilon}\right)^d
+ \left(\frac{2-\epsilon}{2+\epsilon}\right)^{|k|_1}
+\]
+at $k$ by the Laguerre transform in Lemma~\ref{bulk}.
+The eigenvalues have modulus at most one and converge to one.
+Pass to the limit on both sides. One can first use finite number
+cutoffs, since displaced parity bounds the symbol of a trace-class
+operator by $2^d$ times its trace norm.
+
+\begin{lemma}[A bound on a pair of balls]\label{ball}
+Suppose $1+r(u),1+r(v)\le C_0 R$ on the support of $F$,
+where $R\ge1$. For $0\le\theta\le1$ and $1/p=1-\theta/2$,
+\[
+              \|TF\|_1\lesssim_{C_0,d}R^{\theta d/2}\|F\|_p .
+\]
+\end{lemma}
+\begin{proof}
+For $p=2$ integrate first over $|z|\le 2\sqrt{C_0R}$.
+Cauchy--Schwarz and \eqref{moyal} cost $O(R^{d/2})$.
+Outside the ball the integrated dyad is exponentially small in
+$R$, while $\|F\|_1\lesssim R^d\|F\|_2$.
+For an output test bounded by one, its pullback restricted to the
+input support therefore has $L^2$ norm $O(R^{d/2})$ and supremum
+at most one. Its $L^{2/\theta}$ norm is $O(R^{\theta d/2})$.
+Duality gives the claim, including the direct bound at $\theta=0$.
+\end{proof}
+
+Assume $S<\infty$. In each application we establish absolute
+$L^1$ summability of the pieces below. Their sum agrees with
+$W_\sigma$ since the input decomposition also converges in $L^2$.
+Write $K_{XY}=\mathbf1_{X\times Y}K$. The piece $K_{AA}$ is common
+to both classes. By \eqref{hcontrol} and Cauchy--Schwarz,
+\[
+     \int_{A\cap\{|u|\ge b\}}\sqrt{f(u)}\dd\mu(u)
+                 \lesssim e^{-c b^2}\sqrt S\qquad(b\ge0).
+\]
+If $|u|,|v|\le b/2$, the dyad has exponentially small mass on
+$|z|\ge b$. Otherwise use the last display on the larger input.
+It follows that
+\begin{equation}\label{smallA}
+     \int_{|z|\ge b}|TK_{AA}(z)|\dd\mu(z)
+                 \lesssim e^{-c' b^2} S .
+\end{equation}
+At the same time $|W_\sigma|\le2^dt$. A negative value of
+$W_\rho$ requires $r(z)>\tfrac12\log((1-t)/t)$.
+Thus the relevant bound concerns only the tail of $TK_{AA}$.
+As $\Nw-1$ is twice the mass of the negative part,
+\begin{equation}\label{outside}
+  \Nw(\rho)-1\le o(S)+
+  2\left(\|TK_{DD}\|_1+\|TK_{AD}\|_1+\|TK_{DA}\|_1\right).
+\end{equation}
+The $AA$ term is real because its kernel is Hermitian. The two
+mixed terms are complex conjugates, so the estimate follows by
+applying the triangle inequality on the possible negative set.
+Here and below $o(S)$ means a quantity bounded in absolute value by
+$\eta(t) S$ with $\eta(t)\to0$ uniformly in the states. No step
+assumes $S\to0$.
+
+\subsection{Orders below one half}
+For $0<a<1/2$ the $L^1$ estimate alone suffices. Interpolating
+$f^a$ with $f$ on $D$ gives
+\[
+ \int_D\sqrt f\dd\mu
+ \lesssim S^{1/[2(1-a)]}\, t^{(1-2a)/[2(1-a)]}.
+\]
+By \eqref{csk} the three norms in \eqref{outside} are bounded by
+a constant times the square of this expression plus its product
+with $\sqrt S$. Both are $o(S+S^{1/(1-a)})$ as $t\to0$, by considering
+$S\le1$ and $S\ge1$ separately. Lemma~\ref{entropy} gives
+\eqref{relgain} with $t$ in place of $E_w$.
+
+
+\section{Two thresholds from the same kernel}\label{upper}
+
+We prove that condition 3 implies condition 2 in Theorem~\ref{weights}.
+Positivity of $w(1)$ lets us absorb any finite initial interval, so
+$w(n)\gtrsim n^{s_c}$ for all $n\ge1$. It suffices to put
+$E=E_{s_c}$ and let $E\to0$. In particular $t\le E$.
+We can suppose the comparator finite, as an infinite right side
+makes the inequality automatic. For $R=2^j$, $j\ge0$, define
+\[
+       Q_R=\{R\le 1+r<2R\},\qquad
+       t_R=\int_{Q_R}f\dd\mu,\qquad
+       S_R=t_R+\int_{Q_R}h\dd\mu.
+\]
+In particular $\sum_R S_R=S$ and
+$t_R\lesssim E R^{-s_c}$ by Lemma~\ref{radial}.
+
+\subsection{Rotations by a positive frequency vector}
+
+Here we allow $1/2\le a<1$. Say that two shell sizes are comparable
+if their ratio lies in $[1/H,H]$, where $H$ is a sufficiently large
+constant depending on $\lambda$. We first explain why the interaction
+of incomparable shells is harmless. The use of a positive frequency
+vector enters exactly here.
+
+Suppose $r(u)$ is large and $r(v)\le
+\lambda_{\min}r(u)/(4\lambda_{\max})$. Split at the spectral
+projection $P$ of $L_\lambda$ for eigenvalues at most
+$\lambda_{\min}r(u)/2$. Since $\sigma$ commutes with $P$,
+\[
+ |K(u,v)|\le t\big(\|P\ket u\|+\|(I-P)\ket v\|\big)
+             \lesssim t e^{-c r(u)} .
+\]
+Indeed the number law of a coherent amplitude $u$ is Poisson of
+mean $r(u)$. The first squared norm requires at most half that mean.
+The second requires more than $\lambda_{\min}r(u)/(2\lambda_{\max})$
+photons at mean at most half this cutoff. The exponential bounds
+follow by Markov's inequality applied to $2^{-L}$ and $2^L$,
+respectively. Taking $H$ large places any incomparable pair in this
+case or its transpose. If one input is in $D$ then the larger
+squared radius exceeds $\log(1/t)$. Integrating the exponential over
+both inputs costs only $o(t)$, by polynomial volume growth.
+Use the $L^1$ bound in \eqref{moyal}.
+
+Now suppose $R$ and $R'$ are comparable. In a mixed term take
+the $A$ input on $Q_R$. By Cauchy--Schwarz and \eqref{hcontrol},
+\[
+ \int_{A\cap Q_R}\sqrt f\dd\mu\lesssim R^{d/2}e^{-cR}\sqrt{S_R},
+ \qquad
+ \int_{D\cap Q_{R'}}\sqrt f\dd\mu\lesssim R^{d/2}\sqrt{S_{R'}}.
+\]
+By \eqref{csk} the product bounds the kernel in $L^1$.
+The $D$ input forces $R\gtrsim\log(1/t)$, so the sum is $o(S)$
+by bounded overlap and $2\sqrt{S_R S_{R'}}\le S_R+S_{R'}$.
+For a $D,D$ pair choose $\theta=a$ in Lemma~\ref{ball}.
+With $1/p=1-a/2$ Hölder gives
+\[
+ \|\mathbf1_{D\cap Q_R}\sqrt f\|_p
+   \le\left(\int_{D\cap Q_R} f^a\dd\mu\right)^{1/2}
+        t_R^{(1-a)/2}\lesssim S_R^{1/2}t_R^{(1-a)/2}.
+\]
+Indeed $1/p=a/(2a)+(1-a)/2$. Thus the output on this pair is
+bounded in $L^1$ by
+\begin{equation}\label{comparable}
+ C\sqrt{S_R S_{R'}}\; R^{ad/2}(E R^{-s_c})^{1-a}
+     = C E^{1-a}\sqrt{S_R S_{R'}} .
+\end{equation}
+Every shell has only a bounded number of partners. Summation gives
+$O(E^{1-a}S)$, proving \eqref{relgain} by \eqref{outside}.
+
+\subsection{Coherence across different photon numbers}
+
+Now take $\rho\in\mathcal V$, $1/2<a<1$ and
+$s_c=ad/(1-a)$. A large shell can interact with every smaller
+one. For example, the off-diagonal entry between a single photon
+and a high-energy vector is proportional to the \emph{square root}
+of the high photon probability. Assign each pair to the shell
+containing $\max(1+r(u),1+r(v))$.
+
+For one of $DD,AD,DA$, let $F_R$ be the corresponding kernel
+on that shell and put $u_R=\|TF_R\|_1$. From
+\eqref{csk} and Lemma~\ref{radial},
+$\|F_R\|_2^2\lesssim t E R^{-s_c}$, since at least one input
+has $1+r\ge R$. Lemma~\ref{ball} gives
+\begin{equation}\label{fall}
+       u_R\lesssim (Et)^{1/2} R^{-v},\qquad
+       v=(s_c-d)/2>0.
+\end{equation}
+For the other estimate use $p=2a$, so $\theta=2-1/a$.
+The $D$ factor in \eqref{csk} has $L^{2a}$ norm $O(S^{1/(2a)})$
+and an $A$ factor has norm $O(\sqrt S)$. Thus
+\begin{equation}\label{grow}
+ u_R\lesssim S^{b/a} R^u,\qquad
+ u=d(2-1/a)/2>0,\qquad
+ b=\begin{cases}1&DD,\\(1+a)/2&AD,\ DA.\end{cases}
+\end{equation}
+
+At the critical exponent $a u=(1-a)v$. Taking the geometric
+mean of \eqref{fall} and \eqref{grow} separately on each shell
+would leave a constant to sum over all shells. Instead, sum the
+smaller bound. For any $X,Y>0$,
+\begin{equation}\label{dyadic}
+ \sum_{j\ge0}\min\{X2^{ju},Y2^{-jv}\}
+ \le\left(\frac{2^u}{2^u-1}+\frac{1}{1-2^{-v}}\right)
+                 X^a Y^{1-a}.
+\end{equation}
+Split at the first $j$ where the decreasing term is smaller or
+equal. The last term of the increasing part, if present, and the
+first term of the decreasing part are bounded by
+$X^aY^{1-a}$ since this is the weighted geometric mean at every
+$j$. The two geometric series give \eqref{dyadic}.
+
+With $X=S^{b/a}$ and $Y=\sqrt{Et}$ we obtain
+\[
+ \sum_R u_R\lesssim S^b (Et)^{(1-a)/2}
+             \le S E^{(1-a)/2}.
+\]
+Use $t\le1$ for $DD$ and $t\le S$ for the mixed terms.
+This establishes \eqref{relgain}. Since $E_w\le M_w$,
+condition 2 implies condition 1 as well.
+
+
+\section{Rank-two witnesses for every smaller cost}\label{witness}
+
+Suppose condition 3 fails. For either value of $s_c$ and any fixed
+positive integer $b$, choose integers $R\to\infty$ along which
+$w(bR)/R^{s_c}\to0$. This follows by rounding $n/b$ down along a
+sequence witnessing failure. Along these integers choose
+\begin{equation}\label{hR}
+ h=R^{-s_c}\ell_R,\qquad
+ \ell_R=\min\left\{\log(1+R),\,
+        \sqrt{R^{s_c}/w(bR)}\right\}.
+\end{equation}
+Here $h$ denotes a probability rather than the integrand in
+Lemma~\ref{entropy}. Then $\ell_R\to\infty$ and $h w(bR)\to0$.
+Indeed $h w(bR)\le\sqrt{w(bR)/R^{s_c}}$. The logarithmic cap
+gives $\ell_R=o(R^\delta)$ for each $\delta>0$.
+
+\subsection{The rotation-invariant witness}
+
+Take $b=d$ in \eqref{hR}, $s_c=ad/[2(1-a)]$ and
+$\rho=(1-h)P_0+h\proj{R,\ldots,R}$. The cost tends to zero.
+By \eqref{number}, Stirling's formula, subadditivity and
+Lemma~\ref{entropy},
+\begin{equation}\label{productH}
+ 0<\Ba_a-1\lesssim h^a R^{d(1-a)/2}=o(1).
+\end{equation}
+Indeed $-as_c+d(1-a)/2=-d(2a-1)/(2(1-a))<0$.
+The high state's Wigner symbol $V$ is a product and
+$\|V\|_1\gtrsim R^{d/2}$ by Lemma~\ref{bulk}.
+We need this gain even when $h\|V\|_1\to0$.
+A reverse triangle inequality on the whole space would then lose
+the entire gain.
+
+Let $U=\{r\le C\log R\}$. Since $|V|\le2^d$,
+$\int_U|V|\dd\mu=O((\log R)^d)$, and the vacuum mass outside
+$U$ is $o(h)$ if $C$ is sufficiently large. Use the signed
+integral on $U$ and the reverse triangle inequality off $U$.
+This gives
+\[
+ \Nw(\rho)-1\ge h\left(\|V\|_1-1-2\int_U |V|\dd\mu\right)
+                -2\int_{U^c}W_0\dd\mu
+              \gtrsim h R^{d/2}.
+\]
+Dividing by \eqref{productH} yields a lower bound
+$c h^{1-a}R^{ad/2}=c\ell_R^{1-a}\to\infty$.
+
+\subsection{An excited vector with a large cross term}
+
+Let $e=\ket{1,0,\ldots,0}$ and
+$P_R=\mathbf1_{\{R\le L\le 8R\}}$ for integers $R\ge2$.
+Write $W_{e,w}$ for the symbol of $\ket e\langle w|$,
+with $e,w$ here denoting unit vectors rather than amplitudes.
+Put $\Omega_R=\{3R\le4r\le5R\}$.
+
+\begin{lemma}\label{random}
+For all sufficiently large $R$ some unit $w_R$ in the range
+of $P_R$ satisfies
+\[
+ \int_{\Omega_R}|\operatorname{Re}W_{e,w_R}|\dd\mu
+       \gtrsim R^{d/2},\qquad
+ \int_{\Omega_R}W_{e,w_R}\dd\mu=0 .
+\]
+Every such shell vector $w$ satisfies
+\[
+      \int q_w^a\dd\mu\lesssim_a R^{d(1-a)},\qquad
+      \|W_w\|_1\lesssim R^{d/2}.
+\]
+Here $q_w,W_w$ denote the symbols of the pure state of $w$.
+\end{lemma}
+\begin{proof}
+For $z\in\Omega_R$, set $\xi_z=D(2z)\Pi e$.
+In this vector the total photon number has mean $1+4r$ and
+variance $4r+8|z_1|^2\le12r$. Indeed conjugation by $D(2z)$ adds
+to $L$ the scalar $4r$ and the linear term
+$2\sum_j(z_j a_j^\dagger+\overline z_j a_j)$, where $a_j$
+annihilates one quantum in mode $j$. Apply the linear term to
+$e$ and square its norm. The two cutoffs are each at least $2R$
+from the mean. Chebyshev therefore gives
+$\|P_R\xi_z\|^2\ge1/2$ for large $R$.
+
+Let $m=\operatorname{rank}P_R\asymp R^d$, by counting number
+vectors. Choose a unit vector $w$ with coordinates
+$\varepsilon_i/\sqrt m$ in this basis, where the
+$\varepsilon_i$ are independent uniform fourth roots of unity.
+Writing $X=\langle w|\xi_z\rangle$, independence gives
+\[
+ \mathbb E |X|^2=\|P_R\xi_z\|^2/m,\qquad
+ \mathbb E |X|^4\le2(\mathbb E |X|^2)^2.
+\]
+In the fourth moment only the two pairings of conjugated with
+unconjugated indices survive, with the common diagonal counted once.
+Put $b^2=\mathbb E|X|^2/2$ with $b>0$.
+Taking expectations in
+\[
+    (x-2b)^2 x(x+4b)=x^4-12b^2 x^2+16b^3x\ge0,\qquad x=|X|,
+\]
+gives $\mathbb E|X|\ge b\ge1/(2\sqrt m)$ uniformly on an annulus of
+volume comparable to $R^d$. Since $W_{e,w}(z)=2^d X$, integration
+and averaging give a vector with the required absolute mass.
+Multiplying $w$ by a constant phase makes at least $2/\pi$ of this
+mass visible in the absolute real part, by averaging that phase.
+The signed integral vanishes for every $w$ by common phase rotation
+of the annulus, as no occupied level of $w$ equals one.
+
+For the two upper bounds note that $q_w(z)\le\|P_R\ket z\|^2$.
+For $r\ge32R$, the latter is at most $e^{-c r}$ by a lower-tail
+Poisson estimate. Inside $r\le32R$ use $\int q_w\dd\mu=1$
+and Hölder. This proves the first bound and gives
+$\int\sqrt{q_w}\dd\mu\lesssim R^{d/2}$.
+For the Wigner bound use the coherent kernel from \eqref{moyal}.
+The part with both squared radii at most $32R$ has input $L^2$
+norm at most one. Lemma~\ref{ball} applies.
+The remaining part has exponentially small input $L^1$ norm by
+the tail just proved and \eqref{csk} applied to the pure state.
+\end{proof}
+
+\subsection{A coherent pair inside the excited block}
+
+Use $b=8$ and $s_c=ad/(1-a)$ in \eqref{hR}. Define
+\[
+ l=h^a R^{d(1-a)},\qquad
+ \psi=\sqrt l\,e+\sqrt h\, w_R,\qquad
+ \rho=(1-l-h)P_0+\ket\psi\langle\psi|.
+\]
+Here $l\to0$ since $-as_c+d(1-a)=-d(2a-1)/(1-a)<0$,
+and $h/l\to0$. Thus $\rho$ is a rank-two state in $\mathcal V$,
+with strong cost at most $l w(1)+h w(8R)\to0$.
+
+Its Husimi density is at most $g+2lq_e+2h q_{w_R}$.
+Use the tangent at $g$ for the first perturbation and subadditivity
+for the second. Since $q_e=|z_1|^2 g$,
+\[
+  J-1\le a^d\left(2al\int g^{a-1}q_e\dd\mu+
+            (2h)^a\int q_{w_R}^a\dd\mu\right)\lesssim l .
+\]
+This explains the choice of $l$. It makes the two entropy costs
+comparable in the upper bound. By Lemma~\ref{entropy},
+$0<\Ba_a-1\lesssim l$.
+
+Inside $\Omega_R$ the real cross term has absolute mass at least
+$c\sqrt{lh}\,R^{d/2}$ and signed mass zero. The remaining terms
+have total absolute mass there at most
+$C h R^{d/2}+C e^{-c'R}$, since the vacuum and one-photon terms have Gaussian
+tails times fixed polynomials. For a real function $V$ of zero
+integral on a set and any real $Y$ there,
+$\int (|V+Y|-(V+Y))\ge\int|V|-2\int|Y|$.
+Consequently
+\[
+ \Nw(\rho)-1\gtrsim\sqrt{lh}\,R^{d/2},\qquad
+ \frac{\Nw(\rho)-1}{\Ba_a-1}
+     \gtrsim \sqrt{h/l}\,R^{d/2}
+     =\ell_R^{(1-a)/2}\longrightarrow\infty .
+\]
+This proves necessity and completes Theorem~\ref{weights}.
+\hfill$\square$
+
+
+\section{Consequences for phase symmetry}
+
+\subsection{The one-mode interval and orders at least one}
+
+For $a\ge1$, any fixed positive moment order $s$ and any $d$,
+use the product witness above with $h=R^{-s-1}$. The same exterior
+estimate gives $\Nw-1\gtrsim h R^{d/2}$. For $a=1$ the mixture
+bound in Section~4, applied to a product of $d$ number states,
+gives $\Ba_1-1=O(h\log R)$. For fixed $1<a<\infty$ the Lipschitz
+estimate there gives $O_a(h)$, and the value at the origin gives
+the same upper bound at infinity. Thus the inequality fails even
+at arbitrarily small $M_s$.
+
+For common rotation in one mode, commutation is precisely diagonality.
+For $1/2<a<1$, Theorem~\ref{weights} with $w(n)=n$ says exactly
+$a/(2(1-a))\le1$, or $a\le2/3$. For $a<1/2$ use
+$t\le\langle L\rangle_\rho$ in the estimate below
+\eqref{outside}. At $1/2$ use either Theorem~\ref{equality} or
+the rotation estimate with $E_{1/2}\le\langle L\rangle_\rho$.
+For finite mean the absolute Wigner integral in one mode is finite
+by $N_n=O(\sqrt{1+n})$ and mixing. Thus even an infinite comparator
+gives strict inequality. This proves Theorem~\ref{smallmean}.
+\hfill$\square$
+
+The quantifiers here matter. Fix an order $a<1/2$, even below
+$a_*$. The one-photon state can violate the inequality, but
+adding a sufficiently small proportion of it to vacuum cannot.
+The local neighborhood may shrink as $a$ varies.
+
+\subsection{Which phase subgroups protect the vacuum?}
+
+Let $H\le\mathbb T^d$ act by coordinate rotations. A number vector
+$\ket k$ transforms by the character $\theta\mapsto e^{ik\cdot\theta}$.
+Write $\Lambda=\{k\in\mathbb Z^d:e^{ik\cdot\theta}=1\ 
+\text{for all }\theta\in H\}$.
+
+\begin{corollary}\label{groups}
+For $1/2<a<1$ there are exactly two cases for $H$-invariant states.
+If $\Lambda\cap\mathbb N_0^d=\{0\}$, all of
+Theorem~\ref{weights} holds with the exponent $ad/[2(1-a)]$.
+Otherwise no finite power moment, however small, ensures the bound.
+In the latter case pure states suffice for failure.
+\end{corollary}
+\begin{proof}
+Let $V$ be the real span of $\Lambda$. In the first case $V$ misses
+the probability simplex. In fact, any intersection would contain a
+rational point, by solving the rational linear equations on the
+smallest face containing an intersection point in its relative
+interior and approximating the free coordinates by rationals.
+Express the rational point in an independent integer basis for the
+span drawn from $\Lambda$ and clear denominators to contradict
+the hypothesis. The point of the simplex closest to $V$, minus
+its orthogonal projection on $V$, gives a vector
+$\lambda\in V^\perp$ with all coordinates positive.
+Indeed its scalar product with each vertex is at least its own
+squared norm by minimality. Every nonzero matrix entry of an
+$H$-invariant state has index difference in $\Lambda$.
+Thus $\rho\in\mathcal P_\lambda$. The necessary product examples
+are invariant under the full torus.
+
+In the second case fix a nonzero $k\in\Lambda\cap\mathbb N_0^d$
+with $m$ positive coordinates. For a prescribed $s>0$ take
+$h=R^{-\gamma}$ and the vector
+$\sqrt{1-h}\ket0+\sqrt h\ket{Rk}$ with integer $R\to\infty$.
+Choose $\gamma>\max\{s,m/2,m(1-a)/(2a)\}$. Its $s$th moment vanishes
+in the limit. Averaging over common phase removes the cross term
+and can only increase $J$ by concavity. Hence
+$\Ba_a-1\lesssim h^a R^{m(1-a)/2}$ as in \eqref{productH}.
+
+For $n=Rk$, the vacuum to number cross symbol is
+$2^d e^{-2r}(2z)^n/\sqrt{n!}$ up to conjugation. Hence its
+$L^1$ norm is
+\[
+       \prod_{j=1}^d \frac{2^{n_j/2}\Gamma(1+n_j/2)}
+                             {\sqrt{n_j!}}
+                    \asymp R^{m/4}
+\]
+by Stirling's formula. At least a fixed fraction of this norm lies
+on $|n|_1/8\le r\le |n|_1/2$, since under its normalized modulus
+$2r$ has gamma law of shape $d+|n|_1/2$.
+On this annulus the real part integrates to zero and carries
+$2/\pi$ of the absolute mass by rotation. The vacuum contribution
+is exponentially small and the high diagonal term has norm
+$O(h R^{m/2})=o(\sqrt h R^{m/4})$. The same annular comparison as
+before yields
+$\Nw-1\gtrsim\sqrt h R^{m/4}$. This dominates the upper bound on
+$\Ba_a-1$ since $a>1/2$.
+\end{proof}
+
+For example, a finite subgroup always allows a nonzero multiple
+of a coordinate vector in $\Lambda$. Even an arbitrarily fine but
+fixed discrete phase randomization therefore differs from continuous
+rotation for this local question.
 
 \appendix
 \section{Reproducing the finite inequalities}
@@ -339,8 +1047,42 @@ Exponential and logarithm calls use outward enclosures around correctly
 rounded decimal values. The independent published computation through
 $n=144$ is archived with \cite{orders}.
 
+The second file, \texttt{verify\_threshold.py}, uses the same
+arithmetic to enclose the one-photon root. Subtract the Stirling
+formula at $64$ from that at $64+a$ and undo the shift. For each
+remainder use the first seven and eight terms, respectively, as
+upper and lower bounds. Indeed the expansion for $\arctan x$ obtained
+by integrating the finite geometric identity for $1/(1+x^2)$
+has a signed remainder for all $x\ge0$. Integration against Binet's
+positive weight gives these bounds \cite[Sec.~5.11]{dlmf}.
+Checking the two opposite signs gives
+\[
+           0.288703377115638 < a_* < 0.288703377115639 .
+\]
+
+\section{Scope of the formal checks}
+
+The accompanying Lean project verifies the normalized moment comparison
+and the integer inequality at $n=64$ from the recurrence in
+Lemma~\ref{moments}, as well as the final comparison in
+Lemma~\ref{tail} given the analytic inputs. It proves the series bound
+\eqref{dyadic}, its application to \eqref{grow} and \eqref{fall}, and
+the critical exponents in the two shell estimates.
+Other checks cover the power increment and its integral in
+Lemma~\ref{entropy}, the annular comparison, the first moment
+estimate from the fourth and the scaling of both witnesses.
+The optical identities, the radial and kernel estimates, the random
+construction and the subgroup argument remain analytic proofs in
+the text. The numerical enclosures use Python separately.
+
 \section*{Acknowledgment}
-I framed the contribution as a complete classification within one natural symmetry class. In discussing the statements, I distinguished what the order interval settles for diagonal inputs from what remains to be proved for arbitrary states. I requested the comparison with earlier finite-cutoff results and set the requirements for the exposition and layout. Astra (OpenAI) developed the Laguerre estimates, the counterexamples and the finite certificate, and helped write and typeset the paper.
+The author directed the project and set its research and presentation
+goals. Astra, an OpenAI Codex assistant, developed the arguments and
+examples, wrote the manuscript and the finite checks, and prepared
+and tested the partial Lean formalization. The original preprint
+of 5 December 2026 concerned the global one-mode interval. The local
+bounds, cost classification and phase subgroup criterion are new
+in this revision.
 
 \begin{thebibliography}{9}\setlength{\itemsep}{3bp}
 \bibitem{gagatsos} C. N. Gagatsos,
@@ -366,5 +1108,11 @@ and \href{https://github.com/shunyaekam/oo-research/tree/f043c097d8de06399ba3b95
 J. S. Dehesa, \emph{Rényi entropies of the highly-excited states of
 multidimensional harmonic oscillators by use of strong Laguerre asymptotics},
 2016. \href{https://arxiv.org/abs/1602.05371}{arXiv:1602.05371}.
+\bibitem{local} Z. Nie,
+\emph{Wigner negativity near coherent states and a three-mode counterexample},
+17 December 2026, \href{https://github.com/GhoulRabbit/wigner-husimi-local/tree/v1.0}{preprint, version 1.0}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/5.9}{Sec.~5.9} and
+\href{https://dlmf.nist.gov/5.11}{Sec.~5.11}.
 \end{thebibliography}
 \end{document}

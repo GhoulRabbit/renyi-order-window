@@ -1,0 +1,54 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+OrderWindow/Moments.lean  SHA-256 27bb38550494d46ef75d4f47074473047e129908e0f57cea695da56e21123095
+OrderWindow/HighLevels.lean  SHA-256 fca67be7498ec39b884022fca1ce54e74330bb1b9af63c738eb104abd62dafca
+OrderWindow/Dyadic.lean  SHA-256 cfab5581fcd54000fa212b0a5320798531b77dad8eb3769d1324aaba708b31b5
+OrderWindow/Threshold.lean  SHA-256 053fd3ac06f52a3dfce68be51bc28e9f895b3698d5d8802ef17755ffeb63faf6
+OrderWindow/Entropy.lean  SHA-256 83a44b8b3023a6c00963ef86055dd75b8ad0871408b79acd6617099d3b1fe6c4
+OrderWindow/AbsMass.lean  SHA-256 f913d8361e9dd5a28b7a48ef54801cdbe9f84a6fa7bbacfc2556919a8a9969a1
+OrderWindow/Witness.lean  SHA-256 1cbb935378105c3aaddfe3a4ade83eb78034def9d294187cf6c6b29f65583b9d
+OrderWindow.lean  SHA-256 33417af3453675e2399759863bf1ac52e7ee3b9617e17b89acbede291951b9dd
+
+OrderWindow.scale_step  [Classical.choice, Quot.sound, propext]
+OrderWindow.scaled_nonneg  [Classical.choice, Quot.sound, propext]
+OrderWindow.scaled_antitone  [Classical.choice, Quot.sound, propext]
+OrderWindow.pair64_correct  [Classical.choice, Quot.sound, propext]
+OrderWindow.anchor_integer  [propext]
+OrderWindow.anchor  [Classical.choice, Quot.sound, propext]
+OrderWindow.uniform_moment  [Classical.choice, Quot.sound, propext]
+OrderWindow.angle_estimate  [Classical.choice, Quot.sound, propext]
+OrderWindow.sine_ratio  [Classical.choice, Quot.sound, propext]
+OrderWindow.high_norm  [Classical.choice, Quot.sound, propext]
+OrderWindow.stirling_constant  [Classical.choice, Quot.sound, propext]
+OrderWindow.high_comparator  [Classical.choice, Quot.sound, propext]
+OrderWindow.split_scale  [Classical.choice, Quot.sound, propext]
+OrderWindow.weighted_floor  [Classical.choice, Quot.sound, propext]
+OrderWindow.constant_product  [Classical.choice, Quot.sound, propext]
+OrderWindow.geometric_head  [Classical.choice, Quot.sound, propext]
+OrderWindow.geometric_rest  [Classical.choice, Quot.sound, propext]
+OrderWindow.sum_at_crossing  [Classical.choice, Quot.sound, propext]
+OrderWindow.double_index  [Classical.choice, Quot.sound, propext]
+OrderWindow.diagonal_sign  [Classical.choice, Quot.sound, propext]
+OrderWindow.low_high_sign  [Classical.choice, Quot.sound, propext]
+OrderWindow.one_mode_low_energy  [Classical.choice, Quot.sound, propext]
+OrderWindow.radial_factors  [Classical.choice, Quot.sound, propext]
+OrderWindow.block_endpoint  [Classical.choice, Quot.sound, propext]
+OrderWindow.phase_shell  [Classical.choice, Quot.sound, propext]
+OrderWindow.increment  [Classical.choice, Quot.sound, propext]
+OrderWindow.point_cost  [Classical.choice, Quot.sound, propext]
+OrderWindow.budget_integral  [Classical.choice, Quot.sound, propext]
+OrderWindow.absorb_loss  [Classical.choice, Quot.sound, propext]
+OrderWindow.first_moment  [Classical.choice, Quot.sound, propext]
+OrderWindow.zero_sum_gain  [Classical.choice, Quot.sound, propext]
+OrderWindow.outside_gain  [Classical.choice, Quot.sound, propext]
+OrderWindow.displaced_tail  [Classical.choice, Quot.sound, propext]
+OrderWindow.witness_exponent  [Classical.choice, Quot.sound, propext]
+OrderWindow.cost_decay_identity  [Classical.choice, Quot.sound, propext]
+OrderWindow.witness_gain  [Classical.choice, Quot.sound, propext]
+OrderWindow.pair_gain  [Classical.choice, Quot.sound, propext]
+OrderWindow.capped_budget  [Classical.choice, Quot.sound, propext]
+
+7 proof modules, one aggregate import, 38 theorems.
+Exit status 0.
