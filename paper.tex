@@ -54,7 +54,7 @@ within a photon shell from interference between distant shells.
 \smallskip\noindent\textit{Keywords.} Wigner negativity, Husimi distribution,
 Rényi entropy, photon number, coherent states, Laguerre polynomials.
 
-\section{The question and the order window}
+\section{The admissible interval of Rényi orders}
 
 A phase-randomized source is described by a probability distribution
 $(p_n)_{n\ge0}$ over photon numbers. Its density operator is
@@ -176,7 +176,7 @@ below it. The bracket $0.28870<a_*<0.28871$ of \cite{orders}, refined in Appendi
 implies $a_*>2/7$. It will be convenient to work at this smaller rational
 order for every $n\ge2$.
 
-\section{One estimate for the infinite tail}
+\section{An estimate for the infinite tail}
 
 Set $f_n(u)=e^{-u/2}L_n(u)$ for $u\ge0$, and
 $M_j(n)=\int_0^\infty u^j f_n(u)^2\dd u$. The normalization is $M_0=1$
@@ -275,7 +275,7 @@ the limit. The triangle inequality for $W_\rho$ follows by Tonelli, using
 the uniform pointwise bound on the number-state Wigner functions.
 This reasoning also covers infinite entropy on the right.
 
-\subsection{A rare bright pulse}
+\subsection{Counterexamples from low-probability pulses}
 We next construct the counterexamples. We include an argument giving the
 only large-$n$ lower bound the construction needs. The more precise
 Laguerre norm asymptotics are classical \cite{laguerre}.
@@ -446,7 +446,7 @@ $\mathcal P_\lambda$ gives \eqref{relgain} under
 $E_{d/2}\to0$. We make no assertion here of necessity for this
 last sufficient condition.
 
-\section{The entropy paid by the excited part}
+\section{Entropy of the excited component}
 
 Put $f=q_\sigma$. The normalized coherent vector has components
 $\langle k|z\rangle=e^{-r(z)/2}z^k/\sqrt{k!}$ in multi-index
@@ -647,7 +647,7 @@ $S\le1$ and $S\ge1$ separately. Lemma~\ref{entropy} gives
 \eqref{relgain} with $t$ in place of $E_w$.
 
 
-\section{Two thresholds from the same kernel}\label{upper}
+\section{Two thresholds for a common kernel}\label{upper}
 
 We prove that condition 3 implies condition 2 in Theorem~\ref{weights}.
 Positivity of $w(1)$ lets us absorb any finite initial interval, so
@@ -813,7 +813,7 @@ This gives
 Dividing by \eqref{productH} yields a lower bound
 $c h^{1-a}R^{ad/2}=c\ell_R^{1-a}\to\infty$.
 
-\subsection{An excited vector with a large cross term}
+\subsection{A lower bound on the cross term}
 
 Let $e=\ket{1,0,\ldots,0}$ and
 $P_R=\mathbf1_{\{R\le L\le 8R\}}$ for integers $R\ge2$.
@@ -953,7 +953,7 @@ $a_*$. The one-photon state can violate the inequality, but
 adding a sufficiently small proportion of it to vacuum cannot.
 The local neighborhood may shrink as $a$ varies.
 
-\subsection{Which phase subgroups protect the vacuum?}
+\subsection{Phase subgroups preserving vacuum optimality}
 
 Let $H\le\mathbb T^d$ act by coordinate rotations. A number vector
 $\ket k$ transforms by the character $\theta\mapsto e^{ik\cdot\theta}$.
@@ -1019,7 +1019,7 @@ fixed discrete phase randomization therefore differs from continuous
 rotation for this local question.
 
 \appendix
-\section{Reproducing the finite inequalities}
+\section{Verification of the finite inequalities}
 
 The accompanying file \texttt{verify\_orders.py} needs Python and NumPy.
 It checks all 62 comparisons from $n=2$ to $63$ at $a=2/7$ and the
@@ -1076,13 +1076,7 @@ construction and the subgroup argument remain analytic proofs in
 the text. The numerical enclosures use Python separately.
 
 \section*{Acknowledgment}
-The author directed the project and set its research and presentation
-goals. Astra, an OpenAI Codex assistant, developed the arguments and
-examples, wrote the manuscript and the finite checks, and prepared
-and tested the partial Lean formalization. The original preprint
-of 5 December 2026 concerned the global one-mode interval. The local
-bounds, cost classification and phase subgroup criterion are new
-in this revision.
+I directed the project and set its research and presentation goals. Astra, an AI assistant from OpenAI, developed the arguments and examples, wrote the manuscript and the finite checks, and prepared and tested the partial Lean formalization. The original preprint of 5 December 2026 concerned the global one-mode interval. The local bounds, cost classification and phase subgroup criterion are new in this revision.
 
 \begin{thebibliography}{9}\setlength{\itemsep}{3bp}
 \bibitem{gagatsos} C. N. Gagatsos,

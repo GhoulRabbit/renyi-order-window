@@ -50,4 +50,4 @@ Astra, an OpenAI Codex assistant, developed the arguments and examples, wrote th
 
 Zirun Nie. The exact Rényi-order window for phase-invariant light. Preprint, version 2.0, 19 December 2026. https://github.com/GhoulRabbit/renyi-order-window/tree/v2.0
 
-PDF SHA-256 `5da5c300277f63aba0ead6fa949f6110f808a42d022f225f2125a9aa40426c82`
+PDF SHA-256 `1d45ee5fa53bca223ed9f0420aadd1363dee84457d360b1da84e93c87eaac5ed`
