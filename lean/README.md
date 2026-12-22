@@ -10,7 +10,7 @@ lake env python verify.py
 
 [verify.py](verify.py) builds the seven proof modules and their aggregate in a fresh directory using the dependencies on the Lake path. It treats warnings as errors, checks that every named theorem is present and audits the output of `#print axioms` for each one. The only accepted axioms are `propext`, `Classical.choice` and `Quot.sound`. The [recorded run](verification.txt) lists source hashes and the dependencies of all 38 theorems. The mathlib revision is pinned in [lakefile.toml](lakefile.toml).
 
-## What the library proves
+## Formal statements and hypotheses
 
 * [Moments](OrderWindow/Moments.lean) starts from the recurrence in Lemma 3.1. It proves monotonicity after normalization, computes the integer certificate at photon number 64 and bounds the moment ratio uniformly from there on. [HighLevels](OrderWindow/HighLevels.lean) proves the trigonometric and Stirling constant comparisons and combines the two analytic bounds of Lemma 3.2 to obtain strict separation. The Laguerre recurrence and the two analytic bounds themselves are inputs.
 * [Entropy](OrderWindow/Entropy.lean) proves the two inequalities for the power increment and their finite integral version. A quantitative lemma absorbs the lost vacuum mass once the normalized cost has the gap supplied by the gamma mixture in Lemma 7.1.
